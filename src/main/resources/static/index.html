@@ -1859,15 +1859,9 @@
             }
 
             .categorias-tabs {
-                overflow-x: auto;
-                flex-wrap: nowrap;
+                overflow-x: visible;
+                flex-wrap: wrap;
                 padding-bottom: 4px;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-            }
-
-            .categorias-tabs::-webkit-scrollbar {
-                display: none;
             }
 
             .cat-tab {
@@ -2845,7 +2839,7 @@
         // ==================== DATA ====================
         const DB = { mesas: [], productos: [], ordenes: [], historial: [], carritoActual: [], mesaActual: null, metodoPagoActual: null };
         const CATEGORIAS = [{ id: 'Bebidas', emoji: '🍹' }, { id: 'Comidas', emoji: '🍔' }, { id: 'Cigarros', emoji: '🚬' }, { id: 'Botanas', emoji: '🥜' }];
-        const DIRECCION = "Enfrente a los juzgados nuevos de Managua, contiguo a donde fue el cine MATGOT";
+        const DIRECCION = "Frente a los juzgados nuevos de Managua, contiguo a donde fue el cine MARGOT";
         const LOGO_DATA_URI = document.querySelector('.logo-img').src;
 
         function generarNumeroFactura() {
