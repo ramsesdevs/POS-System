@@ -27,6 +27,40 @@ public class OrdenController {
     @PostMapping("/ordenes")
     public ResponseEntity<?> guardarOrden(@RequestBody Orden nuevaOrden) {
         try {
+            if (nuevaOrden.getMesaId() != null) {
+                List<Orden> existentes = ordenRepository.findAll();
+                Orden ordenExistente = existentes.stream()
+                    .filter(o -> nuevaOrden.getMesaId().equals(o.getMesaId()))
+                    .filter(o -> o.getEstado() != null && !o.getEstado().equalsIgnoreCase("pagada") && !o.getEstado().equalsIgnoreCase("cancelada"))
+                    .findFirst()
+                    .orElse(null);
+
+                if (ordenExistente != null && nuevaOrden.getItems() != null) {
+                    if (ordenExistente.getItems() == null) {
+                        ordenExistente.setItems(new java.util.ArrayList<>());
+                    }
+                    for (OrderItem nuevoItem : nuevaOrden.getItems()) {
+                        OrderItem existenteItem = ordenExistente.getItems().stream()
+                            .filter(i -> (nuevoItem.getProductoId() != null && nuevoItem.getProductoId().equals(i.getProductoId()))
+                                || (nuevoItem.getNombre() != null && nuevoItem.getNombre().equals(i.getNombre())))
+                            .findFirst()
+                            .orElse(null);
+                        if (existenteItem != null) {
+                            existenteItem.setCantidad(existenteItem.getCantidad() + nuevoItem.getCantidad());
+                        } else {
+                            nuevoItem.setOrden(ordenExistente);
+                            ordenExistente.getItems().add(nuevoItem);
+                        }
+                    }
+                    double nuevoTotal = ordenExistente.getItems().stream()
+                        .mapToDouble(i -> i.getPrecio() * i.getCantidad())
+                        .sum();
+                    ordenExistente.setTotal(nuevoTotal);
+                    Orden guardada = ordenRepository.save(ordenExistente);
+                    return ResponseEntity.ok(guardada);
+                }
+            }
+
             if (nuevaOrden.getItems() != null) {
                 nuevaOrden.getItems().forEach(item -> item.setOrden(nuevaOrden));
             }
@@ -36,7 +70,7 @@ public class OrdenController {
             e.printStackTrace();
             return ResponseEntity.status(500).body("Error al guardar la orden: " + e.getMessage());
         }
-    } // <--- ¡AQUÍ FALTABA ESTA LLAVE! Esta cierra el método guardarOrden
+    }
 
     // 📅 Ventas del día
     @GetMapping("/ventas/dia")
