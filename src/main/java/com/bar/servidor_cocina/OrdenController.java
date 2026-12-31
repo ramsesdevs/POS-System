@@ -39,8 +39,8 @@ public class OrdenController {
                     if (ordenExistente.getItems() == null) {
                         ordenExistente.setItems(new java.util.ArrayList<>());
                     }
-                    for (OrderItem nuevoItem : nuevaOrden.getItems()) {
-                        OrderItem existenteItem = ordenExistente.getItems().stream()
+                    for (var nuevoItem : nuevaOrden.getItems()) {
+                        var existenteItem = ordenExistente.getItems().stream()
                             .filter(i -> (nuevoItem.getProductoId() != null && nuevoItem.getProductoId().equals(i.getProductoId()))
                                 || (nuevoItem.getNombre() != null && nuevoItem.getNombre().equals(i.getNombre())))
                             .findFirst()
