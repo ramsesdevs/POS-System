@@ -3409,6 +3409,8 @@
                 document.getElementById('pedidoSection').style.display = 'none';
                 
                 await actualizarVistaCompleta();
+                document.getElementById('cuentaMesaSelect').value = '';
+                renderCuenta();
                 
                 notify('✅ Orden enviada a cocina', 'success');
 
@@ -3452,6 +3454,8 @@
                 
                 // En lugar de borrar localmente, sincronizamos toda la vista con la BD real
                 await actualizarVistaCompleta();
+                document.getElementById('cuentaMesaSelect').value = '';
+                renderCuenta();
                 notify(`✅ Orden ${id} cancelada`, 'success');
             } catch (err) {
                 console.error(err);
@@ -3558,6 +3562,8 @@
                 // En lugar de borrar la orden localmente o cambiarle el estado manualmente, 
                 // pedimos la lista fresca de órdenes al servidor.
                 await actualizarVistaCompleta();
+                document.getElementById('cuentaMesaSelect').value = '';
+                renderCuenta();
                 
                 // Actualizamos el inventario local para reflejar el stock descontado
                 await cargarProductosDesdeBD();
