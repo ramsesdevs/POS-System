@@ -1859,8 +1859,9 @@
             }
 
             .categorias-tabs {
-                overflow-x: visible;
-                flex-wrap: wrap;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
                 padding-bottom: 4px;
             }
 
@@ -2068,7 +2069,7 @@
 
             /* Tarjetas de productos más amigables al dedo pulgar */
             .productos-grid {
-                grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+                grid-template-columns: repeat(2, 1fr);
                 gap: 14px;
             }
 
@@ -2153,7 +2154,7 @@
                 <img src="logo.png" alt="Logo Doña Fany" class="logo-img">
                 <h1>
                     <div>Coctelería y Antojitos <span>Doña Fany</span> <span class="subtitulo">Enfrente Juzgados Nuevos
-                            - Contiguo Cine MATGOT</span></div>
+                            - Contiguo Cine MARGOT</span></div>
                 </h1>
             </div>
             <div id="user-nav">
